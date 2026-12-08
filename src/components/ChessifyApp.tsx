@@ -106,7 +106,13 @@ export default function ChessifyApp() {
   }, []);
 
   useEffect(() => {
-    const socket: GameSocket = io(process.env.NEXT_PUBLIC_SOCKET_URL || undefined);
+    const socket: GameSocket = io({
+      path: "/api/socket-io/socket.io",
+      transports: ["websocket"],
+      reconnection: true,
+      reconnectionDelay: 1_000,
+      reconnectionDelayMax: 5_000,
+    });
     socketRef.current = socket;
     socket.on("connect", () => {
       setConnected(true);

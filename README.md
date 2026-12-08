@@ -19,24 +19,22 @@ För en produktionskörning, bygg först med `npm run build` och starta sedan me
 - `src/app` innehåller App Router-sidor och globala stilar.
 - `src/components/ChessifyApp.tsx` innehåller startsidan och spelgränssnittet.
 - `src/lib/game-types.ts` delar socket- och speltyper mellan klient och server.
-- `server.ts` startar Next.js och Socket.IO på samma HTTP-server.
+- `server.ts` startar Next.js och Socket.IO lokalt.
+- `api/socket-io.ts` är Vercel Functions Socket.IO-endpointen.
 - `server/game-manager.ts` sköter rum, spelarplatser, dragvalidering och resultat.
 
-Spelstatus lagras i serverprocessens minne. En omstart av servern avslutar därför
-aktiva rum.
+I produktion lagras spelstatus i Redis och Socket.IO använder Redis-adaptern för
+att skicka händelser mellan Vercel-funktionsinstanser. Lokalt lagras status i
+serverprocessens minne.
 
-## Driftsättning
+## Driftsättning på Vercel
 
-Vercel kör Next.js som serverless-funktioner och startar inte den egna
-Socket.IO-servern i `server.ts`. För multiplayer:
+1. Skapa en Redis-databas via Vercel Marketplace.
+2. Lägg databasens TLS-anslutningsadress som `REDIS_URL` i Vercel-projektets **Settings → Environment Variables**. Hämta Redis-/TLS-URL:en från databasens Connect-vy; Upstash REST-URL och REST-token är inte samma sak. Sätt variabeln för Production och Preview. Lägg aldrig in hemligheten i klientkod.
+3. Kontrollera att **Fluid Compute** är aktiverat under **Settings → Functions**. WebSocket-stöd kräver det.
+4. Driftsätt om projektet. Klienten ansluter till `/api/socket-io/socket.io` med WebSocket-transport och återansluter automatiskt. Sparad rumskod och token återställer spelarplatsen efter återanslutning.
 
-1. Skapa en persistent Node-webbtjänst från `render.yaml` på Render.
-2. Sätt Vercel-variabeln `NEXT_PUBLIC_SOCKET_URL` till tjänstens HTTPS-adress,
-   exempelvis `https://chessify-realtime.onrender.com`, och driftsätt om.
-3. Behåll `SOCKET_CORS_ORIGINS` på Render inställd på appens Vercel-origin.
-
-Render Free kan pausa tjänsten efter inaktivitet. Första anslutningen efter paus
-kan därför ta en stund. Spelrum ligger i minnet och försvinner vid omstart.
+Vercel stänger WebSocket-anslutningar när funktionskörningen når sin tidsgräns. Klienten ansluter då igen och återställer spelet från Redis. För lokal utveckling behövs ingen `REDIS_URL`; `server.ts` använder minne.
 
 ## Kontroller
 

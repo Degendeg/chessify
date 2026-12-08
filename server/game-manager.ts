@@ -26,9 +26,55 @@ interface GameRoom {
   outcome: GameOutcome | null;
 }
 
+interface SerializedGameRoom extends Omit<GameRoom, "game"> {
+  pgn: string;
+}
+
+interface SerializedGameManager {
+  version: 1;
+  rooms: SerializedGameRoom[];
+  socketRooms: Array<[string, string]>;
+}
+
 export class GameManager {
   private readonly rooms = new Map<string, GameRoom>();
   private readonly socketRooms = new Map<string, string>();
+
+  static deserialize(serialized: string | null): GameManager {
+    const manager = new GameManager();
+    if (!serialized) return manager;
+
+    const state = JSON.parse(serialized) as SerializedGameManager;
+    if (
+      state.version !== 1 ||
+      !Array.isArray(state.rooms) ||
+      !Array.isArray(state.socketRooms)
+    ) {
+      throw new Error("Stored game state has an unsupported format.");
+    }
+
+    for (const { pgn, ...room } of state.rooms) {
+      const game = new Chess();
+      game.loadPgn(pgn);
+      manager.rooms.set(room.code, { ...room, game });
+    }
+    for (const [socketId, code] of state.socketRooms) {
+      manager.socketRooms.set(socketId, code);
+    }
+    return manager;
+  }
+
+  serialize(): string {
+    const state: SerializedGameManager = {
+      version: 1,
+      rooms: Array.from(this.rooms.values(), ({ game, ...room }) => ({
+        ...room,
+        pgn: game.pgn(),
+      })),
+      socketRooms: Array.from(this.socketRooms.entries()),
+    };
+    return JSON.stringify(state);
+  }
 
   create(socketId: string, profile: PlayerProfile): RoomActionResult {
     if (this.socketRooms.has(socketId)) {
@@ -70,6 +116,7 @@ export class GameManager {
 
     const existing = [room.white, room.black].find((seat) => seat?.token === token);
     if (existing) {
+      if (existing.socketId) this.socketRooms.delete(existing.socketId);
       existing.socketId = socketId;
       existing.player.connected = true;
       this.socketRooms.set(socketId, room.code);
