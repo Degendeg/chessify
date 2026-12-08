@@ -645,7 +645,7 @@ export default function ChessifyApp() {
             </div>
           </div>
 
-          <div className="surface-card rounded-2xl border border-[#d9dad3] bg-white p-6 sm:p-8">
+          <div className="surface-card min-w-0 rounded-2xl border border-[#d9dad3] bg-white p-6 sm:p-8">
             <h2 className="text-lg font-medium">Börja spela</h2>
             <p className="mt-1 text-sm text-[#85867f]">Välj namn och en liten spelkompis.</p>
 
@@ -657,7 +657,7 @@ export default function ChessifyApp() {
                 id="username"
                 minLength={3}
                 maxLength={24}
-                className="min-w-0 flex-1 rounded-lg border border-[#d9dad3] bg-[#fdfdfc] px-3.5 py-3 text-base outline-none transition focus:border-[#aab5a5]"
+                className="lobby-input"
                 placeholder="Minst 3 tecken"
                 value={profile.username}
                 onChange={(event) => setProfile({ ...profile, username: event.target.value })}
@@ -677,7 +677,7 @@ export default function ChessifyApp() {
             </div>
 
             <p className="mb-2 mt-5 text-xs font-medium text-[#686a63]">Välj avatar</p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {avatars.map((avatar) => (
                 <button
                   key={avatar}
@@ -698,17 +698,15 @@ export default function ChessifyApp() {
               Skapa nytt spel
             </button>
 
-            <div className="my-5 flex items-center gap-3 text-[11px] text-[#a0a198]">
-              <span className="h-px flex-1 bg-[#ecece8]" />
-              <span className="h-px w-12 bg-[#dfe2da]" /> ELLER GÅ MED I ETT SPEL <span className="h-px w-12 bg-[#dfe2da]" />
-              <span className="h-px flex-1 bg-[#ecece8]" />
+            <div className="my-5 flex justify-center items-center gap-3 text-[11px] text-[#a0a198]">
+              <span className="h-px w-16 bg-[#dfe2da]" /> ELLER GÅ MED I ETT SPEL <span className="h-px w-16 bg-[#dfe2da]" />
             </div>
             <div className="flex gap-2">
               <input
                 aria-label="Rumskod"
                 maxLength={6}
-                className="min-w-0 flex-1 rounded-lg border border-[#d9dad3] bg-[#fdfdfc] px-3.5 py-3 font-mono text-base uppercase tracking-[0.12em] outline-none focus:border-[#aab5a5]"
-                placeholder="RUMSKOD"
+                className="lobby-input"
+                placeholder="Rumskod"
                 value={roomCode}
                 onChange={(event) => setRoomCode(event.target.value.toUpperCase())}
                 onKeyDown={(event) => {

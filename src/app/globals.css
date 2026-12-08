@@ -84,6 +84,22 @@ button:disabled {
   box-shadow: 0 2px 6px rgb(36 37 34 / 5%);
 }
 
+.lobby-input {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 0;
+  font-size: max(16px, 1rem);
+}
+
+.lobby-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 1px var(--accent);
+}
+
 .board-grid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
