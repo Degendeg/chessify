@@ -1,0 +1,6 @@
+Chess piece artwork by Cburnett.
+These unmodified SVGs are from Wikimedia Commons' Chess_*t45.svg files.
+The app favicon is an adapted derivative of bN.svg, with a background frame.
+License: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
+https://creativecommons.org/licenses/by-sa/3.0/
+Source: https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces_by_Colin_Burnett
