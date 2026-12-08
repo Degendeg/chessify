@@ -355,7 +355,7 @@ export default function ChessifyApp() {
         <div className="mx-auto max-w-6xl">
           <header className="flex items-center justify-between border-b border-[#d9dad3] pb-4">
             <span className="pointer-events-none text-xl font-semibold tracking-tight" aria-label="chessify">
-              chessify<span className="text-[#82927e]">.</span>
+              chess1fy<span className="text-[#82927e]">.</span>
             </span>
             <button className="text-sm text-[#73756f] hover:text-[#242522]" onClick={leaveGame}>
               Lämna spelet
@@ -620,7 +620,7 @@ export default function ChessifyApp() {
       <div className="mx-auto max-w-5xl">
         <header className="flex items-center justify-between border-b border-[#d9dad3] pb-4">
           <a className="text-xl font-semibold tracking-tight" href="/">
-            chessify<span className="text-[#82927e]">.</span>
+            chess1fy<span className="text-[#82927e]">.</span>
           </a>
           <span className="flex items-center gap-2 text-xs text-[#85867f]">
             <span className={`h-1.5 w-1.5 rounded-full ${connected ? "bg-[#83977e]" : "bg-[#c6a18d]"}`} />
@@ -657,7 +657,7 @@ export default function ChessifyApp() {
                 id="username"
                 minLength={3}
                 maxLength={24}
-                className="min-w-0 flex-1 rounded-lg border border-[#d9dad3] bg-[#fdfdfc] px-3.5 py-3 text-sm outline-none transition focus:border-[#aab5a5]"
+                className="min-w-0 flex-1 rounded-lg border border-[#d9dad3] bg-[#fdfdfc] px-3.5 py-3 text-base outline-none transition focus:border-[#aab5a5]"
                 placeholder="Minst 3 tecken"
                 value={profile.username}
                 onChange={(event) => setProfile({ ...profile, username: event.target.value })}
@@ -707,7 +707,7 @@ export default function ChessifyApp() {
               <input
                 aria-label="Rumskod"
                 maxLength={6}
-                className="min-w-0 flex-1 rounded-lg border border-[#d9dad3] bg-[#fdfdfc] px-3.5 py-3 font-mono text-sm uppercase tracking-[0.12em] outline-none focus:border-[#aab5a5]"
+                className="min-w-0 flex-1 rounded-lg border border-[#d9dad3] bg-[#fdfdfc] px-3.5 py-3 font-mono text-base uppercase tracking-[0.12em] outline-none focus:border-[#aab5a5]"
                 placeholder="RUMSKOD"
                 value={roomCode}
                 onChange={(event) => setRoomCode(event.target.value.toUpperCase())}
@@ -724,7 +724,7 @@ export default function ChessifyApp() {
         </section>
 
         <footer className="border-t border-[#d9dad3] pt-4 text-center text-xs text-[#9a9b94]">
-          Chessify · Schack i sin enklaste form
+          Chess1fy · {new Date().getFullYear()} · <a className="text-[#7f8079] underline" href="mailto:sebbed89@gmail.com">degen</a>
         </footer>
       </div>
     </main>

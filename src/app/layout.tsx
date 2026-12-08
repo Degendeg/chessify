@@ -9,7 +9,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Chessify — Schack, enkelt",
+  title: "Chess1fy — schack, enkelt",
   description: "Spela schack med vänner. Enkelt, stilla och direkt.",
 };
 
