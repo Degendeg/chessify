@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: chessify-realtime
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: SOCKET_CORS_ORIGINS
+        value: https://chess1fy.vercel.app,http://localhost:3000

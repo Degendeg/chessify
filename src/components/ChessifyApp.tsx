@@ -106,7 +106,7 @@ export default function ChessifyApp() {
   }, []);
 
   useEffect(() => {
-    const socket: GameSocket = io();
+    const socket: GameSocket = io(process.env.NEXT_PUBLIC_SOCKET_URL || undefined);
     socketRef.current = socket;
     socket.on("connect", () => {
       setConnected(true);
@@ -131,6 +131,10 @@ export default function ChessifyApp() {
     socket.on("disconnect", () => {
       setConnected(false);
       setNotice("Anslutningen bröts. Försöker återansluta …");
+    });
+    socket.on("connect_error", (connectionError) => {
+      setConnected(false);
+      setNotice(`Kunde inte nå spelservern: ${connectionError.message}`);
     });
     socket.on("room:update", (room) => {
       setSnapshot(room);

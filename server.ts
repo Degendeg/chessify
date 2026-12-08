@@ -14,7 +14,16 @@ const games = new GameManager();
 
 app.prepare().then(() => {
   const httpServer = createServer((request, response) => handle(request, response));
-  const io = new Server<ClientToServerEvents, ServerToClientEvents>(httpServer);
+  const allowedOrigins = (
+    process.env.SOCKET_CORS_ORIGINS ??
+    "http://localhost:3000,http://localhost:3100"
+  )
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  const io = new Server<ClientToServerEvents, ServerToClientEvents>(httpServer, {
+    cors: { origin: allowedOrigins },
+  });
 
   io.on("connection", (socket) => {
     socket.on("room:create", (profile, callback) => {
